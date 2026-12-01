@@ -8,7 +8,8 @@ enum OutcomeFlag {
   UNKNOWN = 2;
 }
 
-message Error {   // Ideally this could evolve into error codes etc, that's why it's ennumerated here, but for now we just have a message;
+// Ideally this could evolve into error codes etc, that's why it's ennumerated here, but for now we just have a message;
+message Error {
   string message = 1;
 }
 
@@ -18,6 +19,7 @@ message Response {
   optional Error error = 3;
 }
 
-message Endpoint {   // should we split into address and port? 
-  string url = 1;   // the URL of the endpoint;
+// Question: should we split into address and port? 
+message Endpoint {
+  string url = 1;
 }

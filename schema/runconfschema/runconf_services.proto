@@ -12,12 +12,11 @@ import "runconfschema/main_controls.proto";
 import "runconfschema/state.proto";
 import "runconfschema/subscription.proto";
 
+
+// Fails with ALREADY_EXISTS if the server has already been booted.
 service RunconfService {
-  // Called once, by whoever starts the server, with the context every frontend shares.
-  // Fails with ALREADY_EXISTS if the server has already been booted.
-  rpc boot (BootRequest) returns (Initialisation) {}
-  // Called by each frontend on connect: the current state of a booted server.
-  rpc initialise(RequestInitialisation) returns (Initialisation) {}
+  rpc boot (BootRequest) returns (Initialisation) {}                                  // Called once, by whoever starts the server, with the context every frontend shares.
+  rpc initialise(RequestInitialisation) returns (Initialisation) {}                   // Called by each frontend on connect: the current state of a booted server.
   // Dropdowns and config opening
   rpc select_dropdown(DropDownSelection) returns (DropDownUpdate) {}
   rpc open_configuration(Open) returns (ConfigurationOutcome) {}

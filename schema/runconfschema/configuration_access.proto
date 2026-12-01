@@ -13,45 +13,43 @@ message DropDownContent {
   repeated string values = 1;   // the list of values to be put in the dropdown menu;
 }
 
-
 // ------------
 // From backend to frontend
 // -------------
 
 // Do we need an initial initialisation request?
 message Initialisation {
-  string runconf_version = 1;   // the version of the backend;
-  string daq_version = 2;   // the version of the DAQ software;
-  string apparatus = 3;   // the name of the apparatus;
-  map<string,string> structure = 4; // the key the identifier of the dropdown menu, the value is an initial description or string to be put there;
+  string runconf_version = 1;                   // the version of the backend;
+  string daq_version = 2;                       // the version of the DAQ software;
+  string apparatus = 3;                         // the name of the apparatus;
+  map<string,string> structure = 4;             // the key the identifier of the dropdown menu, the value is an initial description or string to be put there;
   map<string, DropDownContent> dropdowns = 5;   // the key is the identifier of the dropdown menu,;
-  // the size of dropdown menu is not the size of the structue;
-
-  optional string additional_info = 6;   // any additional message to be displayed at the top of the page
-  Endpoint backend_endpoint = 7;   // the endpoint of the backend, so that the backend can send messages to it;
-
+  optional string additional_info = 6;          // any additional message to be displayed at the top of the page
+  Endpoint backend_endpoint = 7;                // the endpoint of the backend, so that the backend can send messages to it;
   repeated NodeStatusInfo config_trees = 8;
-   // should we add a version of the messages?
+  // Notes
+  // the size of dropdown menu is not the size of the structue;
+  // should we add a version of the messages?
 }
 
 // Response to DropDowbSelection
 message DropDownUpdate {
   Response response = 1;
   map<string, DropDownContent> update = 2;
-  repeated string resets = 3;   // list of identifiers of the dropdown menu to be reset to the initial values;  initial values are in the Intialisation message
+  repeated string resets = 3;                   // list of identifiers of the dropdown menu to be reset to the initial values;  initial values are in the Intialisation message
 
 }
 
 // Response to Open
 message ConfigurationOutcome {
   Response response = 1;
-  repeated GroupNodes groups = 5;   // full node state, populated on success
+  repeated GroupNodes groups = 5;               // full node state, populated on success
 }
 
 // An entry in the configuration (DAL object) tree
 message ConfigTreeNode {
-  string label = 1;               // object: "uid@Class"; relationship: its name
-  optional NodeStatus state = 2;  // set for objects, unset for relationship entries
+  string label = 1;                             // object: "uid@Class"; relationship: its name
+  optional NodeStatus state = 2;                // set for objects, unset for relationship entries
   repeated ConfigTreeNode children = 3;
 }
 
@@ -61,25 +59,24 @@ message ConfigurationInfo {
   bool config_open = 2;
   string apparatus = 3;
   optional string daq_version = 4;
-  optional string config_file = 5;    // configuration the session was loaded from
-  optional string current_file = 6;   // working copy being edited
-  optional string session_name = 7;   // id of the Session object (the root of config_tree)
-  repeated ConfigTreeNode config_tree = 8;  // entries below the session
+  optional string config_file = 5;              // configuration the session was loaded from
+  optional string current_file = 6;             // working copy being edited
+  optional string session_name = 7;             // id of the Session object (the root of config_tree)
+  repeated ConfigTreeNode config_tree = 8;      // entries below the session
 }
 
 // ------------
 // From frontend to backend
 //-------------
 
-
 // this message can be sent automatically by the frontend when dropdown update only has one value
 message DropDownSelection {
-  string key = 1;   // the identifier of the dropdown menu;
-  string value = 2;  // the selected value from the dropdown menu;
+  string key = 1;                                 // the identifier of the dropdown menu;
+  string value = 2;                               // the selected value from the dropdown menu;
 }
 
 message Open {
-  map<string,string> selection =1; // it might be a bit redundant;
+  map<string,string> selection = 1;                // it might be a bit redundant;
 }
 
 message RequestConfigurationInfo {
