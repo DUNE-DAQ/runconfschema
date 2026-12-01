@@ -75,9 +75,11 @@ message ResponseNodeStatus {
   repeated NodeStatusInfo nodes = 2; // List of nodes that have changed (or the requested node if only one was requested)
 }
 
-message RequestReset {}
+message RequestReset {
+}
 
-message RequestNodeGroups {}
+message RequestNodeGroups {
+}
 
 message ResponseNodeGroups {
   Response response = 1;
