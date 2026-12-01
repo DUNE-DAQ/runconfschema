@@ -30,7 +30,8 @@ if _version_not_supported:
 
 
 class RunconfServiceStub(object):
-    """Missing associated documentation comment in .proto file."""
+    """Fails with ALREADY_EXISTS if the server has already been booted.
+    """
 
     def __init__(self, channel):
         """Constructor.
@@ -96,19 +97,17 @@ class RunconfServiceStub(object):
 
 
 class RunconfServiceServicer(object):
-    """Missing associated documentation comment in .proto file."""
+    """Fails with ALREADY_EXISTS if the server has already been booted.
+    """
 
     def boot(self, request, context):
-        """Called once, by whoever starts the server, with the context every frontend shares.
-        Fails with ALREADY_EXISTS if the server has already been booted.
-        """
+        """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def initialise(self, request, context):
-        """Called by each frontend on connect: the current state of a booted server.
-        """
+        """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -238,7 +237,8 @@ def add_RunconfServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class RunconfService(object):
-    """Missing associated documentation comment in .proto file."""
+    """Fails with ALREADY_EXISTS if the server has already been booted.
+    """
 
     @staticmethod
     def boot(request,

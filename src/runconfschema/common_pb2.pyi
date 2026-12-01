@@ -91,13 +91,12 @@ Global___Response: _TypeAlias = Response  # noqa: Y015
 
 @_typing.final
 class Endpoint(_message.Message):
-    """should we split into address and port?"""
+    """Question: should we split into address and port?"""
 
     DESCRIPTOR: _descriptor.Descriptor
 
     URL_FIELD_NUMBER: _builtins.int
     url: _builtins.str
-    """the URL of the endpoint;"""
     def __init__(
         self,
         *,

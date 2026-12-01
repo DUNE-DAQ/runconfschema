@@ -85,14 +85,7 @@ class RunconfCommandResponse(_message.Message):
 
     @_builtins.property
     def details(self) -> _any_pb2.Any:
-        """
-        Quit: Details is empty
-        Create Quit: google.protobuf.StringValue with the path to the saved configuration
-        Reset: ConfigurationOutcome whose groups hold the full reset state
-        Help: google.protobuf.StringValue with the help text
-
-        Info to display
-        """
+        """Info to display"""
 
     def __init__(
         self,
