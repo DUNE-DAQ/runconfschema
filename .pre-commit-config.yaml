@@ -5,3 +5,11 @@ repos:
       - id: ruff
         args: [--fix, --exit-non-zero-on-fix]
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: protolint
+        name: protolint
+        entry: protolint lint -fix
+        language: python
+        additional_dependencies: [protolint-bin]
+        files: \.proto$

@@ -114,10 +114,7 @@ class Initialisation(_message.Message):
     apparatus: _builtins.str
     """the name of the apparatus;"""
     additional_info: _builtins.str
-    """the size of dropdown menu is not the size of the structue;
-
-    any additional message to be displayed at the top of the page
-    """
+    """any additional message to be displayed at the top of the page"""
     @_builtins.property
     def structure(self) -> _containers.ScalarMap[_builtins.str, _builtins.str]:
         """the key the identifier of the dropdown menu, the value is an initial description or string to be put there;"""
@@ -132,7 +129,10 @@ class Initialisation(_message.Message):
 
     @_builtins.property
     def config_trees(self) -> _containers.RepeatedCompositeFieldContainer[_state_pb2.NodeStatusInfo]:
-        """should we add a version of the messages?"""
+        """Notes
+        the size of dropdown menu is not the size of the structue;
+        should we add a version of the messages?
+        """
 
     def __init__(
         self,

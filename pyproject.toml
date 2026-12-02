@@ -7,6 +7,7 @@ authors = [
   {name = "Pawel Plesniak", email = "pawel.plesniak15@imperial.ac.uk"},
   {name = "James Turner", email = "james.turner@imperial.ac.uk"},
   {name = "Marco Roda", email = "marco.roda@liverpool.ac.uk"},
+  {name = "Henry Wallace", email = "henry.thomas.wallace@cern.ch"},
 ]
 dependencies = [
   "click",
@@ -23,7 +24,7 @@ requires-python = ">=3.10"
 version = "1.2.1"
 
 [project.optional-dependencies]
-dev = ["ruff", "pre-commit", "pytest", "pytest-cov", "mypy-protobuf", "types-protobuf"]
+dev = ["ruff", "pre-commit", "pytest", "pytest-cov", "mypy-protobuf", "types-protobuf", "protolint-bin"]
 
 [project.urls]
 Documentation = "https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-release/team_repos/?h=runconfschema"

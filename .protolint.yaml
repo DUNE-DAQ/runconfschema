@@ -1,0 +1,16 @@
+lint:
+  rules:
+    remove:
+      - ENUM_FIELD_NAMES_PREFIX
+      - ENUM_FIELD_NAMES_ZERO_VALUE_END_WITH
+      - RPC_NAMES_UPPER_CAMEL_CASE
+      - REPEATED_FIELD_NAMES_PLURALIZED
+      - MAX_LINE_LENGTH
+
+  # Formatting: applied by `protolint lint -fix`
+  rules_option:
+    indent:
+      style: 2
+      newline: "\n"
+    quote_consistent:
+      quote: double

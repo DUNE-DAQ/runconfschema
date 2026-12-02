@@ -78,11 +78,11 @@ def generate_protos(
                     "-I'./schema'",
                     f"--python_out={output_dir!s}",
                     f"--mypy_out={output_dir!s}",
+                    f"--grpc_python_out={output_dir!s}",
+                    f"--mypy_grpc_out={output_dir!s}",
                     str(proto_file),
                 ]
             )
-            # f"--grpc_python_out={output_dir!s}",
-            # f"--mypy_grpc_out={output_dir!s}",
             log.debug(cmd)
             subprocess.run(
                 cmd,
@@ -93,8 +93,10 @@ def generate_protos(
                 executable="/bin/bash",
             )
         except subprocess.CalledProcessError as e:
-            log.exception(e)
             log.error(e.stderr)
+            raise click.ClickException(
+                f"protoc failed for {proto_file} (exit code {e.returncode})"
+            ) from e
         output_files = [
             output_dir
             / Path("runconfschema")
@@ -157,6 +159,34 @@ def call_generate_protos(
     return
 
 
+def find_runconfschema_root() -> Path:
+    """Locate the runconfschema repo within the DBT work area.
+
+    The repo may be checked out under any top-level directory of the work area
+    (e.g. sourcecode/ or pythoncode/).
+    """
+    area_root = os.environ.get("DBT_AREA_ROOT")
+    if not area_root:
+        raise click.ClickException(
+            "DBT_AREA_ROOT is not set, run dbt-workarea-env first."
+        )
+    candidates = sorted(
+        p.parent.parent
+        for p in Path(area_root).glob("*/runconfschema/schema/runconfschema")
+        if p.is_dir()
+    )
+    if not candidates:
+        raise click.ClickException(
+            f"Could not find runconfschema/schema/runconfschema under {area_root}/*/"
+        )
+    if len(candidates) > 1:
+        raise click.ClickException(
+            "Found multiple runconfschema checkouts in the work area: "
+            + ", ".join(str(c) for c in candidates)
+        )
+    return candidates[0]
+
+
 def get_subdirs(path: Path) -> list[str]:
     """Generate list of relevant directories."""
     return [
@@ -209,19 +239,17 @@ def main(
     log.setLevel(log_level)
 
     if not in_dev_mode():
-        e = Exception(
-            "This command is only available in developer mode."
+        raise click.ClickException(
+            "This command is only available in developer mode. "
             "See the runconfschema wiki for further clarification."
         )
-        log.exception(e)
 
     if do_not_compile and not clean:
-        e = Exception(
+        raise click.UsageError(
             "Used option -d/--do-not-compile but not -c/--clean, require -c to use -d"
         )
-        log.exception(e)
 
-    runconfschema_root = Path(f"{os.environ['DBT_AREA_ROOT']}/sourcecode/runconfschema")
+    runconfschema_root = find_runconfschema_root()
     log.debug(f"Found runconfschema directory at {runconfschema_root}")
 
     output_dir = runconfschema_root / "src/"
