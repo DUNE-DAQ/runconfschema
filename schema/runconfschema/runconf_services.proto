@@ -1,0 +1,33 @@
+// Protobuf controls for options menu
+syntax = "proto3";
+
+package dunedaq.runconfschema;
+
+import "google/protobuf/any.proto";
+
+import "runconfschema/bootstrap.proto";
+import "runconfschema/common.proto";
+import "runconfschema/configuration_access.proto";
+import "runconfschema/main_controls.proto";
+import "runconfschema/state.proto";
+import "runconfschema/subscription.proto";
+
+
+// Fails with ALREADY_EXISTS if the server has already been booted.
+service RunconfService {
+  rpc boot (BootRequest) returns (Initialisation) {}                                  // Called once, by whoever starts the server, with the context every frontend shares.
+  rpc initialise(RequestInitialisation) returns (Initialisation) {}                   // Called by each frontend on connect: the current state of a booted server.
+  // Dropdowns and config opening
+  rpc select_dropdown(DropDownSelection) returns (DropDownUpdate) {}
+  rpc open_configuration(Open) returns (ConfigurationOutcome) {}
+  // State handling
+  rpc get_node_state(RequestNodeStatus) returns (ResponseNodeStatus) {}
+  rpc set_node_state(RequestSetNodeValue) returns (ResponseNodeStatus) {}
+  rpc reset_node_state(RequestReset) returns (ResponseNodeStatus) {}
+  rpc get_node_groups(RequestNodeGroups) returns (ResponseNodeGroups) {}
+  rpc get_configuration_info(RequestConfigurationInfo) returns (ConfigurationInfo) {}
+  // General Operations
+  rpc runconf_command(RunconfCommandRequest) returns (RunconfCommandResponse) {}
+  // Shared state: a ServerState snapshot first, then a StateUpdate per change by any frontend
+  rpc subscribe(RequestSubscribe) returns (stream StateUpdate) {}
+}

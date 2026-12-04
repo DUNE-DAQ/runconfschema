@@ -58,159 +58,272 @@ Global___NodeGroup: _TypeAlias = NodeGroup  # noqa: Y015
 
 @_typing.final
 class NodeStatusInfo(_message.Message):
-    """Info about the node"""
+    """// Info about the node"""
 
     DESCRIPTOR: _descriptor.Descriptor
 
     NODE_STATE_FIELD_NUMBER: _builtins.int
     NODE_PATH_FIELD_NUMBER: _builtins.int
-    NODE_VALUE_FIELD_NUMBER: _builtins.int
     TOOLTIP_FIELD_NUMBER: _builtins.int
+    NODE_GROUP_FIELD_NUMBER: _builtins.int
+    CHILDREN_FIELD_NUMBER: _builtins.int
+    DOUBLE_VALUE_FIELD_NUMBER: _builtins.int
+    INT_VALUE_FIELD_NUMBER: _builtins.int
+    BOOL_VALUE_FIELD_NUMBER: _builtins.int
+    STRING_VALUE_FIELD_NUMBER: _builtins.int
+    LABEL_FIELD_NUMBER: _builtins.int
     node_state: Global___NodeStatus.ValueType
     """Is the node enabled/disabled/has its parent disabled?"""
-    node_value: _builtins.float
-    """Value of the node (directly asks the node so will not be a NodeStatus)"""
     tooltip: _builtins.str
     """Additional information to display if a GUI representing the node is hovered over"""
+    node_group: Global___NodeGroup.ValueType
+    """Group of the node (toggles or adjustable)"""
+    double_value: _builtins.float
+    int_value: _builtins.int
+    bool_value: _builtins.bool
+    """for toggles: true == included"""
+    string_value: _builtins.str
+    label: _builtins.str
+    """Display label of the node"""
     @_builtins.property
     def node_path(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
-        """Path to the node in the tree"""
+        """Path used to address the node: [group_id, (parent,) label]. Empty for nodes that
+        only appear in a hierarchy (see GroupNodes.systems) and cannot be addressed.
+        """
+
+    @_builtins.property
+    def children(self) -> _containers.RepeatedCompositeFieldContainer[Global___NodeStatusInfo]:
+        """Child nodes, in display order. Only filled in hierarchies (GroupNodes.systems)."""
 
     def __init__(
         self,
         *,
         node_state: Global___NodeStatus.ValueType = ...,
         node_path: _abc.Iterable[_builtins.str] | None = ...,
-        node_value: _builtins.float | None = ...,
         tooltip: _builtins.str | None = ...,
+        node_group: Global___NodeGroup.ValueType | None = ...,
+        children: _abc.Iterable[Global___NodeStatusInfo] | None = ...,
+        double_value: _builtins.float = ...,
+        int_value: _builtins.int = ...,
+        bool_value: _builtins.bool = ...,
+        string_value: _builtins.str = ...,
+        label: _builtins.str = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["_node_value", b"_node_value", "_tooltip", b"_tooltip", "node_value", b"node_value", "tooltip", b"tooltip"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["_node_group", b"_node_group", "_tooltip", b"_tooltip", "bool_value", b"bool_value", "double_value", b"double_value", "int_value", b"int_value", "node_group", b"node_group", "string_value", b"string_value", "tooltip", b"tooltip", "value", b"value"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["_node_value", b"_node_value", "_tooltip", b"_tooltip", "node_path", b"node_path", "node_state", b"node_state", "node_value", b"node_value", "tooltip", b"tooltip"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["_node_group", b"_node_group", "_tooltip", b"_tooltip", "bool_value", b"bool_value", "children", b"children", "double_value", b"double_value", "int_value", b"int_value", "label", b"label", "node_group", b"node_group", "node_path", b"node_path", "node_state", b"node_state", "string_value", b"string_value", "tooltip", b"tooltip", "value", b"value"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType__node_value: _TypeAlias = _typing.Literal["node_value"]  # noqa: Y015
-    _WhichOneofArgType__node_value: _TypeAlias = _typing.Literal["_node_value", b"_node_value"]  # noqa: Y015
+    _WhichOneofReturnType__node_group: _TypeAlias = _typing.Literal["node_group"]  # noqa: Y015
+    _WhichOneofArgType__node_group: _TypeAlias = _typing.Literal["_node_group", b"_node_group"]  # noqa: Y015
     _WhichOneofReturnType__tooltip: _TypeAlias = _typing.Literal["tooltip"]  # noqa: Y015
     _WhichOneofArgType__tooltip: _TypeAlias = _typing.Literal["_tooltip", b"_tooltip"]  # noqa: Y015
+    _WhichOneofReturnType_value: _TypeAlias = _typing.Literal["double_value", "int_value", "bool_value", "string_value"]  # noqa: Y015
+    _WhichOneofArgType_value: _TypeAlias = _typing.Literal["value", b"value"]  # noqa: Y015
     @_typing.overload
-    def WhichOneof(self, oneof_group: _WhichOneofArgType__node_value) -> _WhichOneofReturnType__node_value | None: ...
+    def WhichOneof(self, oneof_group: _WhichOneofArgType__node_group) -> _WhichOneofReturnType__node_group | None: ...
     @_typing.overload
     def WhichOneof(self, oneof_group: _WhichOneofArgType__tooltip) -> _WhichOneofReturnType__tooltip | None: ...
+    @_typing.overload
+    def WhichOneof(self, oneof_group: _WhichOneofArgType_value) -> _WhichOneofReturnType_value | None: ...
 
 Global___NodeStatusInfo: _TypeAlias = NodeStatusInfo  # noqa: Y015
 
 @_typing.final
-class LabelledNode(_message.Message):
-    """The full tree structure as a "dictionary" """
+class GroupNodes(_message.Message):
+    """Everything the frontend needs about one group of nodes (a tab in the UI)"""
 
     DESCRIPTOR: _descriptor.Descriptor
 
-    LABEL_FIELD_NUMBER: _builtins.int
-    GROUP_FIELD_NUMBER: _builtins.int
-    NODE_INFO_FIELD_NUMBER: _builtins.int
-    CHILDREN_FIELD_NUMBER: _builtins.int
-    label: _builtins.str
-    group: Global___NodeGroup.ValueType
+    GROUP_ID_FIELD_NUMBER: _builtins.int
+    NODE_GROUP_FIELD_NUMBER: _builtins.int
+    NODES_FIELD_NUMBER: _builtins.int
+    SYSTEMS_FIELD_NUMBER: _builtins.int
+    VIEW_PANEL_FIELD_NUMBER: _builtins.int
+    group_id: _builtins.str
+    node_group: Global___NodeGroup.ValueType
+    view_panel: _builtins.str
+    """Title of the group's tree-view panel. Unset if the group has no tree view."""
     @_builtins.property
-    def node_info(self) -> Global___NodeStatusInfo: ...
+    def nodes(self) -> _containers.RepeatedCompositeFieldContainer[Global___NodeStatusInfo]:
+        """Flat list of the group's addressable nodes, in display order. Used for the
+        toggle buttons / value inputs. States account for every ancestor.
+        """
+
     @_builtins.property
-    def children(self) -> _containers.RepeatedCompositeFieldContainer[Global___LabelledNode]: ...
+    def systems(self) -> _containers.RepeatedCompositeFieldContainer[Global___NodeStatusInfo]:
+        """The group's hierarchy: one root per system, with nested children. Nodes that
+        can be addressed carry a node_path. States are relative to the direct parent.
+        """
+
     def __init__(
         self,
         *,
-        label: _builtins.str = ...,
-        group: Global___NodeGroup.ValueType = ...,
-        node_info: Global___NodeStatusInfo | None = ...,
-        children: _abc.Iterable[Global___LabelledNode] | None = ...,
+        group_id: _builtins.str = ...,
+        node_group: Global___NodeGroup.ValueType = ...,
+        nodes: _abc.Iterable[Global___NodeStatusInfo] | None = ...,
+        systems: _abc.Iterable[Global___NodeStatusInfo] | None = ...,
+        view_panel: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["node_info", b"node_info"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["_view_panel", b"_view_panel", "view_panel", b"view_panel"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["children", b"children", "group", b"group", "label", b"label", "node_info", b"node_info"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["_view_panel", b"_view_panel", "group_id", b"group_id", "node_group", b"node_group", "nodes", b"nodes", "systems", b"systems", "view_panel", b"view_panel"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
+    _WhichOneofReturnType__view_panel: _TypeAlias = _typing.Literal["view_panel"]  # noqa: Y015
+    _WhichOneofArgType__view_panel: _TypeAlias = _typing.Literal["_view_panel", b"_view_panel"]  # noqa: Y015
+    def WhichOneof(self, oneof_group: _WhichOneofArgType__view_panel) -> _WhichOneofReturnType__view_panel | None: ...
 
-Global___LabelledNode: _TypeAlias = LabelledNode  # noqa: Y015
+Global___GroupNodes: _TypeAlias = GroupNodes  # noqa: Y015
 
 @_typing.final
-class RequestNodes(_message.Message):
-    """/ Helper functions for setting node values
-    Request all nodes of a given type (adjustable or toggleable)
-    """
-
+class RequestSetNodeValue(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     NODE_GROUP_FIELD_NUMBER: _builtins.int
-    RESPONSE_FIELD_NUMBER: _builtins.int
-    NODES_FIELD_NUMBER: _builtins.int
-    node_group: Global___NodeGroup.ValueType
-    @_builtins.property
-    def response(self) -> _common_pb2.Response: ...
-    @_builtins.property
-    def nodes(self) -> _containers.RepeatedCompositeFieldContainer[Global___LabelledNode]: ...
-    def __init__(
-        self,
-        *,
-        node_group: Global___NodeGroup.ValueType = ...,
-        response: _common_pb2.Response | None = ...,
-        nodes: _abc.Iterable[Global___LabelledNode] | None = ...,
-    ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["response", b"response"]  # noqa: Y015
-    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_group", b"node_group", "nodes", b"nodes", "response", b"response"]  # noqa: Y015
-    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    def WhichOneof(self, oneof_group: _Never) -> None: ...
-
-Global___RequestNodes: _TypeAlias = RequestNodes  # noqa: Y015
-
-@_typing.final
-class SetNodeValue(_message.Message):
-    """Messages TO the runconf-ui backend"""
-
-    DESCRIPTOR: _descriptor.Descriptor
-
     PATH_FIELD_NUMBER: _builtins.int
     DOUBLE_VALUE_FIELD_NUMBER: _builtins.int
     BOOL_VALUE_FIELD_NUMBER: _builtins.int
     NODE_STATUS_VALUE_FIELD_NUMBER: _builtins.int
+    INT_VALUE_FIELD_NUMBER: _builtins.int
+    STRING_VALUE_FIELD_NUMBER: _builtins.int
+    node_group: Global___NodeGroup.ValueType
     double_value: _builtins.float
     bool_value: _builtins.bool
     node_status_value: Global___NodeStatus.ValueType
+    int_value: _builtins.int
+    string_value: _builtins.str
+    """passed to the backend as-is (e.g. raw text from an input box)"""
     @_builtins.property
-    def path(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    def path(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
+        """Path to the node in the tree"""
+
     def __init__(
         self,
         *,
+        node_group: Global___NodeGroup.ValueType = ...,
         path: _abc.Iterable[_builtins.str] | None = ...,
         double_value: _builtins.float = ...,
         bool_value: _builtins.bool = ...,
         node_status_value: Global___NodeStatus.ValueType = ...,
+        int_value: _builtins.int = ...,
+        string_value: _builtins.str = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["bool_value", b"bool_value", "double_value", b"double_value", "node_status_value", b"node_status_value", "node_value", b"node_value"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["bool_value", b"bool_value", "double_value", b"double_value", "int_value", b"int_value", "node_status_value", b"node_status_value", "node_value", b"node_value", "string_value", b"string_value"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["bool_value", b"bool_value", "double_value", b"double_value", "node_status_value", b"node_status_value", "node_value", b"node_value", "path", b"path"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bool_value", b"bool_value", "double_value", b"double_value", "int_value", b"int_value", "node_group", b"node_group", "node_status_value", b"node_status_value", "node_value", b"node_value", "path", b"path", "string_value", b"string_value"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_node_value: _TypeAlias = _typing.Literal["double_value", "bool_value", "node_status_value"]  # noqa: Y015
+    _WhichOneofReturnType_node_value: _TypeAlias = _typing.Literal["double_value", "bool_value", "node_status_value", "int_value", "string_value"]  # noqa: Y015
     _WhichOneofArgType_node_value: _TypeAlias = _typing.Literal["node_value", b"node_value"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_node_value) -> _WhichOneofReturnType_node_value | None: ...
 
-Global___SetNodeValue: _TypeAlias = SetNodeValue  # noqa: Y015
+Global___RequestSetNodeValue: _TypeAlias = RequestSetNodeValue  # noqa: Y015
 
 @_typing.final
-class ResetNodeValue(_message.Message):
+class RequestNodeStatus(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    NODE_GROUP_FIELD_NUMBER: _builtins.int
     PATH_FIELD_NUMBER: _builtins.int
+    node_group: Global___NodeGroup.ValueType
     @_builtins.property
-    def path(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+    def path(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]:
+        """Path to the node in the tree"""
+
     def __init__(
         self,
         *,
+        node_group: Global___NodeGroup.ValueType = ...,
         path: _abc.Iterable[_builtins.str] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["path", b"path"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["node_group", b"node_group", "path", b"path"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___ResetNodeValue: _TypeAlias = ResetNodeValue  # noqa: Y015
+Global___RequestNodeStatus: _TypeAlias = RequestNodeStatus  # noqa: Y015
+
+@_typing.final
+class ResponseNodeStatus(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESPONSE_FIELD_NUMBER: _builtins.int
+    NODES_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    def response(self) -> _common_pb2.Response:
+        """Sends changed nodes
+        Response message indicating success/failure of the request
+        """
+
+    @_builtins.property
+    def nodes(self) -> _containers.RepeatedCompositeFieldContainer[Global___NodeStatusInfo]:
+        """List of nodes that have changed (or the requested node if only one was requested)"""
+
+    def __init__(
+        self,
+        *,
+        response: _common_pb2.Response | None = ...,
+        nodes: _abc.Iterable[Global___NodeStatusInfo] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["response", b"response"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["nodes", b"nodes", "response", b"response"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ResponseNodeStatus: _TypeAlias = ResponseNodeStatus  # noqa: Y015
+
+@_typing.final
+class RequestReset(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___RequestReset: _TypeAlias = RequestReset  # noqa: Y015
+
+@_typing.final
+class RequestNodeGroups(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___RequestNodeGroups: _TypeAlias = RequestNodeGroups  # noqa: Y015
+
+@_typing.final
+class ResponseNodeGroups(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    RESPONSE_FIELD_NUMBER: _builtins.int
+    GROUPS_FIELD_NUMBER: _builtins.int
+    @_builtins.property
+    def response(self) -> _common_pb2.Response: ...
+    @_builtins.property
+    def groups(self) -> _containers.RepeatedCompositeFieldContainer[Global___GroupNodes]:
+        """toggle groups first, then adjustable groups"""
+
+    def __init__(
+        self,
+        *,
+        response: _common_pb2.Response | None = ...,
+        groups: _abc.Iterable[Global___GroupNodes] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["response", b"response"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["groups", b"groups", "response", b"response"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ResponseNodeGroups: _TypeAlias = ResponseNodeGroups  # noqa: Y015
